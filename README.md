@@ -1,2 +1,96 @@
-# timea
-Többnyelvű Információs és Menetrendi Asszisztens
+# TIMEA
+
+**T**öbbnyelvű **I**nformációs és **Me**netrendi **A**sszisztens
+
+Állomási utastájékoztató demó. GTFS-menetrend alapján lejátssza egy vasútállomás egy napját: kiírja a közelgő vonatokat, és magyarul, majd angolul be is mondja az eseményeket, a megszokottnál modernebb mondatokkal.
+
+> Pécs felé öt perc múlva indul a Mecsek InterCity, a második vágányról. Indulás: tizennyolc óra két perc.
+
+> [!WARNING]
+> Ez szimuláció, nem valódi utastájékoztatás. A késések, a vágányváltozások és a kimaradások kitaláltak. Utazáshoz a vasúttársaság hivatalos tájékoztatását használd.
+
+## Állapot
+
+A projekt fejlesztés alatt áll. Az alábbi leírás a tervezett működést mutatja, a parancsok a lépésekkel együtt készülnek el.
+
+- [ ] 1. Hangpróba
+- [ ] 2. Menetrend
+- [ ] 3. Események és mondatok
+- [ ] 4. Felület és hang
+- [ ] 5. Valódi MÁV-adat
+- [ ] 6. Kiadás
+
+## Indítás
+
+Node.js 22 vagy újabb LTS-verzió kell hozzá, az ajánlott a 24-es.
+
+```bash
+git clone https://github.com/airtaki/timea.git
+cd timea
+npm install
+npm run dev
+```
+
+Ezután nyisd meg a <http://localhost:3000> címet, és kattints a „Hang bekapcsolása” gombra.
+
+Kulcs és beállítás nélkül is működik: ilyenkor a kitalált mintamenetrend fut, és a böngésző beépített hangja szól. A magyar hang megléte és minősége a gépeden múlik.
+
+## Beállítások
+
+Másold az `.env.example` fájlt `.env` néven. Minden sor elhagyható.
+
+| Változó | Mire való | Nélküle |
+| --- | --- | --- |
+| `PORT` | A szerver portja | `3000` |
+| `MAV_API_KEY` | Valódi menetrend letöltése | Mintamenetrend |
+| `ELEVENLABS_API_KEY` | Természetes hang | A böngésző hangja |
+| `ELEVENLABS_VOICE_ID` | A választott hang azonosítója | A böngésző hangja |
+| `ELEVENLABS_MODEL` | Hangmodell | `eleven_v4_turbo` |
+| `SIM_SEED` | A szimuláció magja: azonos érték, azonos nap | `1` |
+
+Az ElevenLabs fizetős szolgáltatás. Az elkészült hang gyorsítótárba kerül, így ugyanaz a mondat csak egyszer kerül pénzbe.
+
+### Valódi menetrend
+
+1. Kérj saját kulcsot a [MÁV fejlesztői felületén](https://nap.mavcsoport.hu/igenybejelento.php).
+2. Írd be a `.env` fájlba, a `MAV_API_KEY` sorba.
+3. Futtasd az `npm run gtfs:fetch` parancsot.
+
+A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhasználási feltételek](https://www.mavcsoport.hu/sites/default/files/gtfs_zip_gtfs-rt_felhasznalasi_feltetelek_v1_0.pdf) szerint harmadik félnek nem adható tovább, és engedély nélkül nyilvánosan sem közölhető újra. Ezért a repóban sincs valódi adat, és nyilvános oldalon se futtasd vele a programot.
+
+## Parancsok
+
+| Parancs | Feladat |
+| --- | --- |
+| `npm run dev` | Indítás fejlesztéshez |
+| `npm run build`, `npm start` | Éles build és indítás |
+| `npm test`, `npm run typecheck` | Tesztek és típusellenőrzés |
+| `npm run day -- --station "<név>" --date <dátum>` | Egy állomás napja szövegként |
+| `npm run voice:test` | Hangminták készítése ElevenLabs-szal, fizetős |
+| `npm run gtfs:fetch` | A MÁV-menetrend letöltése |
+
+## Hogyan működik
+
+1. A program beolvassa a menetrendet, és összeállítja a kiválasztott állomás napját. Adatbázis nincs.
+2. A szimuláció vágányt, késést és zavart ad hozzá. A véletlen megismételhető, ezért az időcsúszkát visszahúzva ugyanaz történik.
+3. Sablonokból elkészülnek a magyar és az angol mondatok. Nyelvi modell nem vesz részt benne.
+4. A felület kiírja, a hangmotor felolvassa őket.
+
+**Tudatos egyszerűsítések**
+
+- Egy nap a menetrendi napot jelenti. Az előző napról éjfél után áthúzódó vonatok nem látszanak.
+- A megállás nélkül áthaladó vonatok hiányoznak, mert a GTFS nem tartalmazza őket.
+- Ha a menetrendben nincs vágány, azt is a szimuláció adja.
+- Hang csak normál sebességnél szól, gyorsításkor csak a felirat változik.
+
+## Hálózat
+
+Az alkalmazás csak a saját gépről és a `192.168.0.0/16` helyi hálózatból érhető el, például telefonról a gép `192.168.x.x` címén. Minden más kapcsolatot bont. Nyilvános üzemeltetésre nem készült.
+
+## In English
+
+TIMEA is a local demo of a railway station passenger information system. It plays back one day at a station from a GTFS timetable, with captions and spoken announcements in Hungarian and English. Delays, platform changes and cancellations are simulated. It runs without any keys, using an invented sample timetable and the browser's built-in voice. For real Hungarian timetable data, request your own key from MÁV. The data must not be redistributed, so it is not included here. This is a learning project under development, not a source of real travel information.
+
+## Licenc
+
+A kód [MIT licencű](LICENSE). A licenc nem terjed ki a MÁV menetrendi adataira és az ElevenLabs szolgáltatására, ezekre a saját feltételeik érvényesek. A projekt nem áll kapcsolatban a MÁV-csoporttal.

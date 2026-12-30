@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets
+.env*
+!.env.example
+
+# Real timetable data must never be committed (MÁV terms of use)
+/data/gtfs/*
+!/data/gtfs/.gitkeep
+*.pb
+
+# Generated audio
+.cache/
+*.mp3
+*.wav
+
+# Local tools and personal files
+.vercel/
+.claude/settings.local.json
+CLAUDE.local.md
+*prompt.md
+**/.DS_Store
+*.log
