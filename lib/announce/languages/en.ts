@@ -72,8 +72,13 @@ function trainName(train: Train): Text {
 function render(event: StationEvent, now: number): Text {
   const train = trainName(event.train);
   switch (event.kind) {
-    case "departure":
-      return say`The ${train} to ${event.destination} leaves in ${minutes(minutesUntil(event.expected, now))} from platform ${code(event.platform)}, at ${time(event.expected)}.`;
+    case "departure": {
+      const from =
+        event.platform === undefined
+          ? say``
+          : say` from platform ${code(event.platform)}`;
+      return say`The ${train} to ${event.destination} leaves in ${minutes(minutesUntil(event.expected, now))}${from}, at ${time(event.expected)}.`;
+    }
     case "arrival":
       return say`Now arriving on platform ${code(event.platform)}: the ${train} to ${event.destination}. Please let passengers off first.`;
     case "terminating":

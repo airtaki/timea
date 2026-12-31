@@ -80,7 +80,7 @@ export function adjective(n: number): string {
 
 /**
  * The article by the sound of the next spoken word. A letter on its own
- * counts by its name: „az S nyolcvanas” (es), „a G tízes” (gé).
+ * counts by its name: „az S” (es), „a G” (gé).
  */
 export function article(next: string): "a" | "az" {
   return /^([aáeéiíoóöőuúüű]|[flmnrsxy](?!\p{L}))/iu.test(next) ? "az" : "a";
@@ -115,6 +115,18 @@ const spokenCode = (value: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const LETTER_NAMES: Record<string, string> = Object.fromEntries(
+  "a:a b:bé c:cé d:dé e:e f:ef g:gé h:há i:i j:jé k:ká l:el m:em n:en o:o p:pé q:kú r:er s:es t:té u:u v:vé w:duplavé x:iksz y:ipszilon z:zé"
+    .split(" ")
+    .map((pair) => pair.split(":")),
+);
+
+/** "S" → "es": the voice would run a letter into the next word. */
+const spelled = (letters: string) =>
+  [...letters]
+    .map((letter) => LETTER_NAMES[letter.toLowerCase()] ?? letter)
+    .join(" ");
+
 /** „2.”, "második"; a platform that is not a plain number stays as it is. */
 function platformName(platform: string): Text {
   return /^\d+$/.test(platform)
@@ -135,7 +147,7 @@ function fromOther(platform: string): Text {
   );
 }
 
-export function trainName(train: Train): Text {
+function trainName(train: Train): Text {
   switch (train.type) {
     case "intercity":
       return say`${train.name ? `${train.name} ` : ""}InterCity`;
@@ -146,43 +158,63 @@ export function trainName(train: Train): Text {
       if (!digits) return say`${text(train.line, spokenCode(train.line))} vonat`;
       const spoken = adjective(Number(digits));
       // Every adjective form ends in a vowel and "s": the written suffix.
-      return say`${text(`${train.line}-${spoken.slice(-2)}`, `${letters} ${spoken}`.trim())} vonat`;
+      return say`${text(`${train.line}-${spoken.slice(-2)}`, `${spelled(letters!)} ${spoken}`.trim())} vonat`;
     }
     case "unknown":
       return say`vonat`;
   }
 }
 
+/** The same at the start of a sentence or alone: „Személyvonat”. */
+export function trainTitle(train: Train): Text {
+  const capitalized = (name: string) =>
+    name.charAt(0).toLocaleUpperCase("hu") + name.slice(1);
+  const { display, speech } = trainName(train);
+  return text(capitalized(display), capitalized(speech));
+}
+
+/** „Budapest-Keleti” → „Budapest Keleti pályaudvar”; other names stay. */
+const fullStationName = (name: string) =>
+  name.replace(/^Budapest-(Keleti|Nyugati|Déli)$/, "Budapest $1 pályaudvar");
+
 function render(event: StationEvent, now: number): Text {
   const train = trainName(event.train);
+  const origin = "origin" in event ? fullStationName(event.origin) : "";
+  const destination =
+    "destination" in event ? fullStationName(event.destination) : "";
   switch (event.kind) {
-    case "departure":
-      return say`${event.destination} felé ${number(minutesUntil(event.expected, now))} perc múlva indul ${withArticle(train)}, ${withArticle(platformName(event.platform))} vágányról. Indulás: ${time(event.expected)}.`;
+    case "departure": {
+      const from =
+        event.platform === undefined
+          ? say``
+          : say` ${withArticle(platformName(event.platform))} vágányról`;
+      return say`${trainTitle(event.train)} indul ${destination} felé${from}, ${number(minutesUntil(event.expected, now))} perc múlva. Indulás: ${time(event.expected)}.`;
+    }
     case "arrival": {
       const platform = withArticle(platformName(event.platform));
       // „Vonat érkezik …: vonat, …” would say the same word twice.
       const what = event.train.type === "unknown" ? say`` : say`: ${train}`;
-      return say`Vonat érkezik ${platform} vágányra${what}, ${event.destination} felé. Kérjük, előbb engedjék leszállni az utasokat.`;
+      return say`Vonat érkezik ${platform} vágányra${what}, ${destination} felé. Kérjük, előbb engedjék leszállni az utasokat.`;
     }
     case "terminating":
-      return say`Vonat érkezik ${withArticle(platformName(event.platform))} vágányra ${event.origin} felől. A vonat innen nem megy tovább, kérjük, ne szálljanak fel.`;
+      return say`Vonat érkezik ${withArticle(platformName(event.platform))} vágányra ${origin} felől. A vonat innen nem megy tovább, kérjük, ne szálljanak fel.`;
     case "delay": {
       const delay = number(delayMinutes(event));
       return "origin" in event
-        ? say`${startWithArticle(event.origin)} felől érkező ${train} várhatóan ${delay} percet késik. Új érkezési idő: ${time(event.expected)}.`
-        : say`${startWithArticle(event.destination)} felé közlekedő ${train} várhatóan ${delay} percet késik. Új indulási idő: ${time(event.expected)}.`;
+        ? say`${startWithArticle(origin)} felől érkező ${train} várhatóan ${delay} percet késik. Új érkezési idő: ${time(event.expected)}.`
+        : say`${startWithArticle(destination)} felé közlekedő ${train} várhatóan ${delay} percet késik. Új indulási idő: ${time(event.expected)}.`;
     }
     case "platformChange":
-      return say`Vágányváltozás! ${startWithArticle(event.destination)} felé közlekedő ${train} ${withArticle(platformName(event.platform))} vágányról indul, nem ${fromOther(event.previousPlatform)}.`;
+      return say`Vágányváltozás! ${startWithArticle(destination)} felé közlekedő ${train} ${withArticle(platformName(event.platform))} vágányról indul, nem ${fromOther(event.previousPlatform)}.`;
     case "cancelled": {
       const scheduled = atTime(event.scheduled);
       if ("origin" in event) {
-        return say`${startWithArticle(event.origin)} felől ${scheduled} érkező ${train} ma nem közlekedik.`;
+        return say`${startWithArticle(origin)} felől ${scheduled} érkező ${train} ma nem közlekedik.`;
       }
-      const cancelled = say`${startWithArticle(scheduled)} induló ${train} ${event.destination} felé ma nem közlekedik.`;
+      const cancelled = say`${startWithArticle(scheduled)} induló ${train} ${destination} felé ma nem közlekedik.`;
       return event.nextScheduled === undefined
         ? cancelled
-        : say`${cancelled} A következő vonat ${event.destination} felé ${atTime(event.nextScheduled)} indul.`;
+        : say`${cancelled} A következő vonat ${destination} felé ${atTime(event.nextScheduled)} indul.`;
     }
   }
 }

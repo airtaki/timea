@@ -24,7 +24,8 @@ export type DepartureEvent = EventBase & {
   destination: string;
   /** Including delay, as everywhere. */
   expected: number;
-  platform: string;
+  /** Left out of the sentence if it is not known. */
+  platform?: string;
 };
 
 export type ArrivalEvent = EventBase & {

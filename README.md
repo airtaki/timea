@@ -4,7 +4,7 @@
 
 Állomási utastájékoztató demó. GTFS-menetrend alapján lejátssza egy vasútállomás egy napját: kiírja a közelgő vonatokat, és magyarul, majd angolul be is mondja az eseményeket, a megszokottnál modernebb mondatokkal.
 
-> Pécs felé öt perc múlva indul a Mecsek InterCity, a második vágányról. Indulás: tizennyolc óra két perc.
+> Mecsek InterCity indul Pécs felé a második vágányról, öt perc múlva. Indulás: tizennyolc óra két perc.
 
 > [!WARNING]
 > Ez szimuláció, nem valódi utastájékoztatás. A késések, a vágányváltozások és a kimaradások kitaláltak. Utazáshoz a vasúttársaság hivatalos tájékoztatását használd.

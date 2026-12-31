@@ -88,7 +88,7 @@ describe("POST /api/tts", () => {
       voiceId: "voice",
       model: "eleven_v4_turbo",
       language: "hu",
-      text: expect.stringContaining("felé három perc múlva indul"),
+      text: expect.stringContaining("vágányról, három perc múlva."),
     });
   });
 

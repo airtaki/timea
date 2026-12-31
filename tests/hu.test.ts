@@ -95,7 +95,7 @@ describe("the agreed sentences", () => {
   test.each([
     [
       "departure",
-      "Pécs felé öt perc múlva indul a Mecsek InterCity, a második vágányról. Indulás: tizennyolc óra két perc.",
+      "Mecsek InterCity indul Pécs felé a második vágányról, öt perc múlva. Indulás: tizennyolc óra két perc.",
     ],
     [
       "arrival",
@@ -119,7 +119,7 @@ describe("the agreed sentences", () => {
     ],
     [
       "delay-terminating",
-      "A Székesfehérvár felől érkező S nyolcvanas vonat várhatóan húsz percet késik. Új érkezési idő: tizennyolc óra huszonkét perc.",
+      "A Székesfehérvár felől érkező es nyolcvanas vonat várhatóan húsz percet késik. Új érkezési idő: tizennyolc óra huszonkét perc.",
     ],
     [
       "cancelled-terminating",
@@ -130,7 +130,7 @@ describe("the agreed sentences", () => {
 
 test("digits on the screen", () => {
   expect(render(sample("departure")).display).toBe(
-    "Pécs felé 5 perc múlva indul a Mecsek InterCity, a 2. vágányról. Indulás: 18:02.",
+    "Mecsek InterCity indul Pécs felé a 2. vágányról, 5 perc múlva. Indulás: 18:02.",
   );
   expect(render(sample("platform-change")).display).toBe(
     "Vágányváltozás! A Pécs felé közlekedő Mecsek InterCity az 5. vágányról indul, nem a 2. vágányról.",
@@ -162,7 +162,7 @@ test("the article follows the next word", () => {
     train: { type: "intercity" },
     platform: "1",
   } as StationEvent;
-  expect(render(unnamed).speech).toContain("indul az InterCity, az első");
+  expect(render(unnamed).speech).toMatch(/^InterCity indul Pécs felé az első vágányról/);
 });
 
 test.each([
@@ -188,5 +188,58 @@ test("an unknown train is not called a train twice", () => {
 
 test("the minutes left come from the moment of speaking", () => {
   const { speech } = hu.render(sample("departure"), at(18));
-  expect(speech).toContain("felé két perc múlva");
+  expect(speech).toContain("vágányról, két perc múlva.");
 });
+
+describe("departure", () => {
+  const departure = (changes: Partial<StationEvent>) =>
+    render({ ...sample("departure"), ...changes } as StationEvent);
+
+  test("the type of the train starts the sentence", () => {
+    expect(departure({ train: { type: "local" } }).display).toMatch(
+      /^Személyvonat indul Pécs felé/,
+    );
+    expect(departure({ train: { type: "line", line: "S80" } }).speech).toMatch(
+      /^Es nyolcvanas vonat indul Pécs felé/,
+    );
+  });
+
+  test("an unknown platform is left out", () => {
+    expect(departure({ platform: undefined }).display).toBe(
+      "Mecsek InterCity indul Pécs felé, 5 perc múlva. Indulás: 18:02.",
+    );
+  });
+
+  test.each([
+    ["Budapest-Keleti", "Budapest Keleti pályaudvar"],
+    ["Budapest-Nyugati", "Budapest Nyugati pályaudvar"],
+    ["Budapest-Déli", "Budapest Déli pályaudvar"],
+    ["Budapest-Kelenföld", "Budapest-Kelenföld"],
+  ])("%s → %s", (destination, name) =>
+    expect(departure({ destination }).display).toContain(`indul ${name} felé`),
+  );
+});
+
+test("the letters of a line are spoken by their names", () => {
+  const spoken = (line: string) =>
+    render({ ...sample("delay"), train: { type: "line", line } } as StationEvent)
+      .speech;
+  expect(spoken("S80")).toContain(" es nyolcvanas vonat");
+  expect(spoken("G10")).toContain(" gé tízes vonat");
+  expect(spoken("70")).toContain(" hetvenes vonat");
+});
+
+test.each(samples.map((event) => [event.id, event] as const))(
+  "every sentence says „pályaudvar”: %s",
+  (_id, event) => {
+    const place = "origin" in event ? "origin" : "destination";
+    const { display, speech } = render({
+      ...event,
+      [place]: "Budapest-Keleti",
+    } as StationEvent);
+    for (const sentence of [display, speech]) {
+      expect(sentence).toContain("Budapest Keleti pályaudvar fel");
+      expect(sentence).not.toContain("Budapest-Keleti");
+    }
+  },
+);

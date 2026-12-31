@@ -87,3 +87,10 @@ test("no next train: the second sentence is dropped", () => {
     "The eighteen oh two Mecsek InterCity to Pécs is cancelled today.",
   );
 });
+
+test("an unknown platform is left out", () => {
+  const event = { ...sample("departure"), platform: undefined } as StationEvent;
+  expect(en.render(event, sampleNow).display).toBe(
+    "The Mecsek InterCity to Pécs leaves in 5 minutes, at 18:02.",
+  );
+});

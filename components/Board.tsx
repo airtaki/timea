@@ -1,4 +1,4 @@
-import { trainName } from "@/lib/announce/languages/hu";
+import { trainTitle } from "@/lib/announce/languages/hu";
 import type { DayResponse } from "@/lib/api";
 import { formatTime } from "@/lib/clock/time";
 import type { BoardRow } from "@/lib/sim/board";
@@ -8,9 +8,6 @@ const dateFormat = new Intl.DateTimeFormat("hu", {
   dateStyle: "full",
   timeZone: "UTC",
 });
-
-const capitalized = (text: string) =>
-  text.charAt(0).toLocaleUpperCase("hu") + text.slice(1);
 
 /** Everything out of the ordinary is said in words, not only by color. */
 function statusOf(row: BoardRow): string[] {
@@ -92,7 +89,7 @@ export function Board({
                   </button>
                 </td>
                 <td className={styles.train}>
-                  {capitalized(trainName(row.train).display)}
+                  {trainTitle(row.train).display}
                 </td>
                 <td className={styles.status}>
                   {statusOf(row).map((status) => (
