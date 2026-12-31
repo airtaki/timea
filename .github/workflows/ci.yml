@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # MÁV's terms forbid passing the data on, so it must never be committed.
+      - name: No real timetable data
+        run: |
+          found=$(git ls-files data/gtfs | grep -v '^data/gtfs/\.gitkeep$' || true)
+          [ -z "$found" ] || { echo "::error::Real timetable data is committed: $found"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

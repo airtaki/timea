@@ -64,9 +64,9 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 | --- | --- |
 | `npm run dev` | Indítás fejlesztéshez |
 | `npm run build`, `npm start` | Éles build és indítás |
-| `npm test`, `npm run typecheck` | Tesztek és típusellenőrzés |
+| `npm test`, `npm run typecheck` | Tesztek és típusellenőrzés, együtt: `npm run check` |
 | `npm run day -- --station "<név>" --date <dátum>` | Egy állomás napja szövegként |
-| `npm run voice:test` | Hangminták készítése ElevenLabs-szal, fizetős |
+| `npm run voice:test` | Hangminták készítése ElevenLabs-szal, fizetős. A `-- --dry-run` csak a karaktereket számolja meg |
 | `npm run gtfs:fetch` | A MÁV-menetrend letöltése |
 
 ## Hogyan működik
@@ -86,6 +86,16 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 ## Hálózat
 
 Az alkalmazás csak a saját gépről és a `192.168.0.0/16` helyi hálózatból érhető el, például telefonról a gép `192.168.x.x` címén. Minden más kapcsolatot bont. Nyilvános üzemeltetésre nem készült.
+
+## Fejlesztés és kiadás
+
+A fejlesztés a `develop` ágon folyik. A `main` ágra csak kiadás kerül, a `develop` ágról nyitott pull requesttel:
+
+1. `npm run release:prepare minor` (vagy `patch`, `major`): megemeli a verziót, és commitolja a `develop` ágra.
+2. Pull request a `main` ágra. A címe a kiadás alcíme, a leírása a kiadási jegyzet.
+3. Egyesítés után a GitHub Actions elkészíti a taget és a kiadást.
+
+Új bemondási nyelvhez egy fájl kell a `lib/announce/languages/` mappába, és egy sor az ottani `index.ts` listájába.
 
 ## In English
 
