@@ -1,0 +1,17 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station,platform_code
+keleti,Budapest-Keleti,47.5,19.084,0,,
+szekesfehervar,Székesfehérvár,47.184,18.424,0,,
+dombovar,Dombóvár,46.377,18.137,0,,
+pecs,Pécs,46.066,18.223,0,,
+kaposvar,Kaposvár,46.353,17.797,0,,
+godollo-a,Gödöllő,47.597,19.354,0,,
+godollo-b,Gödöllő,47.597,19.354,0,,
+gyor,Győr,47.682,17.635,1,,
+gyor-1,Győr,47.682,17.635,0,gyor,1
+gyor-2,Győr,47.682,17.635,0,gyor,2
+gyor-3,Győr,47.682,17.635,0,gyor,3
+gyor-4,Győr,47.682,17.635,0,gyor,4
+eger,Eger,47.892,20.384,1,,
+eger-1,Eger,47.892,20.384,0,eger,1
+eger-2,Eger,47.892,20.384,0,eger,2
+eger-3,Eger,47.892,20.384,0,eger,3

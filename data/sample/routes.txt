@@ -1,0 +1,56 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+ic-9101,timea,,IC 9101 MECSEK,2
+ic-9102,timea,,IC 9102 ZENGŐ,2
+ic-9103,timea,,IC 9103 TUBES,2
+ic-9104,timea,,IC 9104 MECSEK,2
+ic-9105,timea,,IC 9105 ZENGŐ,2
+ic-9106,timea,,IC 9106 TUBES,2
+ic-9107,timea,,IC 9107 MECSEK,2
+ic-9201,timea,,IC 9201 MECSEK,2
+ic-9202,timea,,IC 9202 ZENGŐ,2
+ic-9203,timea,,IC 9203 TUBES,2
+ic-9204,timea,,IC 9204 MECSEK,2
+ic-9205,timea,,IC 9205 ZENGŐ,2
+ic-9206,timea,,IC 9206 TUBES,2
+ic-9207,timea,,IC 9207 MECSEK,2
+sz-9301,timea,,Sz 9301,2
+sz-9302,timea,,Sz 9302,2
+sz-9303,timea,,Sz 9303,2
+sz-9304,timea,,Sz 9304,2
+sz-9305,timea,,Sz 9305,2
+sz-9401,timea,,Sz 9401,2
+sz-9402,timea,,Sz 9402,2
+sz-9403,timea,,Sz 9403,2
+sz-9404,timea,,Sz 9404,2
+sz-9405,timea,,Sz 9405,2
+sz-9501,timea,,Sz 9501,2
+sz-9502,timea,,Sz 9502,2
+sz-9503,timea,,Sz 9503,2
+sz-9504,timea,,Sz 9504,2
+sz-9505,timea,,Sz 9505,2
+sz-9506,timea,,Sz 9506,2
+sz-9507,timea,,Sz 9507,2
+sz-9508,timea,,Sz 9508,2
+sz-9601,timea,,Sz 9601,2
+sz-9602,timea,,Sz 9602,2
+sz-9603,timea,,Sz 9603,2
+sz-9604,timea,,Sz 9604,2
+sz-9605,timea,,Sz 9605,2
+sz-9606,timea,,Sz 9606,2
+sz-9607,timea,,Sz 9607,2
+sz-9608,timea,,Sz 9608,2
+s80,timea,S80,,2
+ic-10301,timea,,IC 10301,2
+ic-10302,timea,,IC 10302,2
+ic-10303,timea,,IC 10303,2
+ic-10304,timea,,IC 10304,2
+ic-10401,timea,,IC 10401,2
+ic-10402,timea,,IC 10402,2
+ic-10403,timea,,IC 10403,2
+ic-10404,timea,,IC 10404,2
+sz-10501,timea,,Sz 10501,2
+sz-10502,timea,,Sz 10502,2
+sz-10503,timea,,Sz 10503,2
+sz-10601,timea,,Sz 10601,2
+sz-10602,timea,,Sz 10602,2
+sz-10603,timea,,Sz 10603,2

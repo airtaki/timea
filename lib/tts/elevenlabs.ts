@@ -55,3 +55,12 @@ export async function synthesize(
   if (body.length === 0) throw new TtsError("ElevenLabs sent no audio.");
   return body;
 }
+
+/** ElevenLabs needs both a key and a voice; without them the browser speaks. */
+export function voiceSource(
+  env: Record<string, string | undefined>,
+): "elevenlabs" | "browser" {
+  return env.ELEVENLABS_API_KEY && env.ELEVENLABS_VOICE_ID
+    ? "elevenlabs"
+    : "browser";
+}

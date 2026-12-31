@@ -13,8 +13,8 @@
 
 A projekt fejlesztés alatt áll. Az alábbi leírás a tervezett működést mutatja, a parancsok a lépésekkel együtt készülnek el.
 
-- [ ] 1. Hangpróba
-- [ ] 2. Menetrend
+- [x] 1. Hangpróba
+- [x] 2. Menetrend
 - [ ] 3. Események és mondatok
 - [ ] 4. Felület és hang
 - [ ] 5. Valódi MÁV-adat
@@ -67,6 +67,7 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 | `npm test`, `npm run typecheck` | Tesztek és típusellenőrzés, együtt: `npm run check` |
 | `npm run day -- --station "<név>" --date <dátum>` | Egy állomás napja szövegként |
 | `npm run voice:test` | Hangminták készítése ElevenLabs-szal, fizetős. A `-- --dry-run` csak a karaktereket számolja meg |
+| `npm run sample:gtfs` | A mintamenetrend újragenerálása a `data/sample/` mappába |
 | `npm run gtfs:fetch` | A MÁV-menetrend letöltése |
 
 ## Hogyan működik
