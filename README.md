@@ -15,7 +15,7 @@ A projekt fejlesztés alatt áll. Az alábbi leírás a tervezett működést mu
 
 - [x] 1. Hangpróba
 - [x] 2. Menetrend
-- [ ] 3. Események és mondatok
+- [x] 3. Események és mondatok
 - [ ] 4. Felület és hang
 - [ ] 5. Valódi MÁV-adat
 - [ ] 6. Kiadás
@@ -65,7 +65,7 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 | `npm run dev` | Indítás fejlesztéshez |
 | `npm run build`, `npm start` | Éles build és indítás |
 | `npm test`, `npm run typecheck` | Tesztek és típusellenőrzés, együtt: `npm run check` |
-| `npm run day -- --station "<név>" --date <dátum>` | Egy állomás napja szövegként |
+| `npm run day -- --station "<név>" --date <dátum>` | Egy állomás napja szövegként. Dátum nélkül a mai nap |
 | `npm run voice:test` | Hangminták készítése ElevenLabs-szal, fizetős. A `-- --dry-run` csak a karaktereket számolja meg |
 | `npm run sample:gtfs` | A mintamenetrend újragenerálása a `data/sample/` mappába |
 | `npm run gtfs:fetch` | A MÁV-menetrend letöltése |
@@ -81,7 +81,9 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 
 - Egy nap a menetrendi napot jelenti. Az előző napról éjfél után áthúzódó vonatok nem látszanak.
 - A megállás nélkül áthaladó vonatok hiányoznak, mert a GTFS nem tartalmazza őket.
-- Ha a menetrendben nincs vágány, azt is a szimuláció adja.
+- Ha a menetrendben nincs vágány, azt is a szimuláció adja. A vágányok száma a `config/stations.json` fájlban állomásonként megadható, alapértelmezés szerint 6.
+- Minden állomás napja külön szimuláció: ugyanaz a vonat az egyik állomáson késhet, a másikon pontos lehet.
+- A 3–4 perces késés csak a táblán látszik, bemondás nem szól róla.
 - Hang csak normál sebességnél szól, gyorsításkor csak a felirat változik.
 
 ## Hálózat

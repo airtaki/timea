@@ -1,5 +1,5 @@
-import { budapestDate, isIsoDate } from "@/lib/clock/date";
-import { stationTrains } from "@/lib/gtfs/day";
+import { isIsoDate } from "@/lib/clock/date";
+import { covers, defaultDate, stationDay } from "@/lib/day";
 import { getFeed } from "@/lib/gtfs/load";
 import { voiceSource } from "@/lib/tts/elevenlabs";
 import { RequestError, respond } from "../respond";
@@ -22,19 +22,14 @@ export function GET(request: Request) {
     const station = feed.stations.get(stationId);
     if (!station) throw new RequestError(404, "Nincs ilyen állomás.");
 
-    const covered = (date: string) =>
-      feed.validFrom <= date && date <= feed.validTo;
-    const today = budapestDate(new Date());
-    const date = requested || (covered(today) ? today : feed.validFrom);
+    const date = requested || defaultDate(feed, new Date());
     return {
-      station,
-      date,
+      ...stationDay(feed, station, date),
       validity: { from: feed.validFrom, to: feed.validTo },
       /** False: the timetable says nothing about this date. */
-      covered: covered(date),
+      covered: covers(feed, date),
       source: feed.source,
       voice: voiceSource(process.env),
-      trains: stationTrains(feed, stationId, date),
     };
   });
 }

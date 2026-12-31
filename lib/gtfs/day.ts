@@ -57,3 +57,31 @@ export function stationTrains(
     (a, b) => time(a) - time(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
 }
+
+/** Trains ending here from a place count apart from those leaving for it. */
+export function directionOf(
+  train: Pick<StationTrain, "terminates" | "origin" | "destination">,
+): string {
+  return train.terminates ? `from ${train.origin}` : `to ${train.destination}`;
+}
+
+/**
+ * Every direction at a station, on any day, in a fixed order. The simulation
+ * gives each its usual platform by this.
+ */
+export function stationDirections(feed: Feed, stationId: string): string[] {
+  const directions = new Set<string>();
+  for (const { trip, index } of feed.callsAt.get(stationId) ?? []) {
+    const last = trip.calls.length - 1;
+    const nameAt = (i: number) =>
+      feed.stations.get(trip.calls[i]!.stationId)!.name;
+    directions.add(
+      directionOf({
+        terminates: index === last,
+        origin: nameAt(0),
+        destination: trip.headsign || nameAt(last),
+      }),
+    );
+  }
+  return [...directions].sort();
+}

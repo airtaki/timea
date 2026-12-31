@@ -18,7 +18,8 @@
     "check": "npm run typecheck && npm test",
     "voice:test": "tsx scripts/voice-test.ts",
     "release:prepare": "sh scripts/release-prepare.sh",
-    "sample:gtfs": "tsx scripts/sample-gtfs.ts"
+    "sample:gtfs": "tsx scripts/sample-gtfs.ts",
+    "day": "tsx scripts/day.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

@@ -29,9 +29,10 @@ Next.js (App Router), React, strict TypeScript, CSS Modules, Vitest, `tsx`. One 
 server.ts               custom server with the address filter
 app/                    page and API routes
 components/             React components
+lib/day.ts              puts a station's day together: timetable, simulation, events
 lib/gtfs/               parsing, station index, daily train list
-lib/sim/                seeded random, platforms, delays, disruptions
-lib/announce/           events, queue, display and speech text
+lib/sim/                seeded random, platforms, delays, disruptions, their events, `boardAt`
+lib/announce/           event types, timing, queue, display and speech text
 lib/announce/languages/ one file per language, with its numbers as words, and the registry
 lib/clock/              virtual clock, clock times, dates
 lib/tts/                ElevenLabs client, cache
@@ -45,14 +46,14 @@ config/stations.json    platform count per station, optional override
 
 ## Commands
 
-`day` and `gtfs:fetch` are planned names. Remove this note once both exist.
+`gtfs:fetch` is a planned name. Remove this note once it exists.
 
 - `npm run dev`, `npm run build`, `npm start`
 - `npm run typecheck`, `npm test`, or both: `npm run check`
 - `npm run voice:test`: render all sentences to `.cache/voice-test/` (uses paid credits). `-- --dry-run` only counts characters. The ElevenLabs plan allows 3 requests at a time
 - `npm run sample:gtfs`: rewrite `data/sample/`, always with the same content
 - `npm run release:prepare [patch|minor|major]`: bump the version. It commits, so only the developer runs it
-- `npm run day -- --station "<name>" --date <YYYY-MM-DD>`: print a station's day as text
+- `npm run day -- --station "<name>" [--date <YYYY-MM-DD>]`: print a station's day as text
 - `npm run gtfs:fetch`: download the MÁV timetable. At most 10 ZIP downloads an hour, never retry automatically
 
 ## Conventions
@@ -61,7 +62,8 @@ config/stations.json    platform count per station, optional override
 - Times are seconds from the start of the service day and can exceed 24:00. No `Date` for calculations within a day.
 - The feed is parsed on the first request and kept in memory. Restart the server after changing `data/`.
 - The same seed, station and date always give the same day.
-- The board shows only what is known at the current virtual time.
+- The board shows only what is known at the current virtual time. Every announcement agrees with the board at its `announceAt`.
+- Only `lib/sim` adds delays, cancellations and platforms, so real-time data can replace it later.
 - Displayed text uses digits, spoken text uses words.
 - Destinations take „felé”. Never inflect Hungarian town names.
 - A new language is one file in `lib/announce/languages/` and one registry entry in its `index.ts`. Events carry data, such as a train's type and name, never words.
