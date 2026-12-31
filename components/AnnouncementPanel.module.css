@@ -1,0 +1,144 @@
+.panel {
+  /* Clear of the timeline, which covers the bottom of the page. */
+  scroll-margin-bottom: 7.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--gap);
+  padding: 0.7rem var(--gap);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  min-height: 2.2rem;
+  color: var(--ink-dim);
+}
+
+.languages {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.languages li {
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.3rem;
+}
+
+.languages li[aria-current="true"] {
+  background: var(--pine);
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.bar button {
+  height: 2.2rem;
+  padding: 0 1rem;
+  border: 2px solid var(--pine);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.bar button:hover {
+  background: var(--pine);
+  color: var(--cream);
+}
+
+.panel button:focus-visible {
+  outline-color: var(--pine);
+}
+
+.caption {
+  /* Room for three lines, so that the page does not jump. */
+  min-height: 3.75em;
+  margin-top: 0.3rem;
+  font-size: clamp(1.35rem, min(2.3vw, 3.5dvh), 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: pretty;
+  animation: appear 0.3s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.hint {
+  font-weight: 600;
+  color: #8a2f14;
+}
+
+.log h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.log p,
+.log li {
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+
+.log ol {
+  padding: 0;
+  list-style: none;
+}
+
+.log li {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.22rem 0;
+}
+
+.log time {
+  flex: 0 0 2.8rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.log span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .log li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .panel {
+    scroll-margin-bottom: 10.5rem;
+  }
+
+  .bar {
+    gap: 0.3rem 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .bar button {
+    margin-left: auto;
+    padding: 0 0.8rem;
+  }
+
+  .languages {
+    gap: 0;
+  }
+}

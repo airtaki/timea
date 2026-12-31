@@ -1,0 +1,18 @@
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  padding: 0.6rem var(--gap);
+  background: var(--lemon);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.loading {
+  padding: 3rem var(--gap);
+  font-size: 1.4rem;
+  color: var(--cream-dim);
+}

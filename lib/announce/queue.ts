@@ -44,6 +44,26 @@ export function dueBetween(
   );
 }
 
+/**
+ * What to say when someone asks about one train: the last thing announced
+ * about it while that is still valid, else the next one, which lies ahead of
+ * `now`. When there is no next one, the last one has to do.
+ */
+export function eventForTrain(
+  events: readonly StationEvent[],
+  trainId: string,
+  now: number,
+): StationEvent | undefined {
+  const own = events.filter((event) => event.trainId === trainId);
+  return (
+    own.findLast(
+      ({ announceAt, expiresAt }) => announceAt <= now && now <= expiresAt,
+    ) ??
+    own.find(({ announceAt }) => announceAt > now) ??
+    own.at(-1)
+  );
+}
+
 const JUMP_LEAD = 2;
 
 /**

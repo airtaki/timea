@@ -135,7 +135,7 @@ function fromOther(platform: string): Text {
   );
 }
 
-function trainName(train: Train): Text {
+export function trainName(train: Train): Text {
   switch (train.type) {
     case "intercity":
       return say`${train.name ? `${train.name} ` : ""}InterCity`;

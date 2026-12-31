@@ -11,12 +11,12 @@
 
 ## Állapot
 
-A projekt fejlesztés alatt áll. Az alábbi leírás a tervezett működést mutatja, a parancsok a lépésekkel együtt készülnek el.
+A projekt fejlesztés alatt áll. A mintamenetrenddel már végigjátszható egy nap, a valódi menetrend letöltése (`npm run gtfs:fetch`) még nem készült el.
 
 - [x] 1. Hangpróba
 - [x] 2. Menetrend
 - [x] 3. Események és mondatok
-- [ ] 4. Felület és hang
+- [x] 4. Felület és hang
 - [ ] 5. Valódi MÁV-adat
 - [ ] 6. Kiadás
 
@@ -33,6 +33,8 @@ npm run dev
 
 Ezután nyisd meg a <http://localhost:3000> címet, és kattints a „Hang bekapcsolása” gombra.
 
+A tábla sorai is kattinthatók: a kattintás lejátssza az adott vonat érvényes bemondását. Ha még nem volt ilyen, az óra a vonat következő bemondására ugrik.
+
 Kulcs és beállítás nélkül is működik: ilyenkor a kitalált mintamenetrend fut, és a böngésző beépített hangja szól. A magyar hang megléte és minősége a gépeden múlik.
 
 ## Beállítások
@@ -48,7 +50,7 @@ Másold az `.env.example` fájlt `.env` néven. Minden sor elhagyható.
 | `ELEVENLABS_MODEL` | Hangmodell | `eleven_v4_turbo` |
 | `SIM_SEED` | A szimuláció magja: azonos érték, azonos nap | `1` |
 
-Az ElevenLabs fizetős szolgáltatás. Az elkészült hang gyorsítótárba kerül, így ugyanaz a mondat csak egyszer kerül pénzbe.
+Az ElevenLabs fizetős szolgáltatás. Az elkészült hang a `.cache/tts/` mappába kerül, így ugyanaz a mondat csak egyszer kerül pénzbe. Hangfájl csak akkor készül, ha a hang be van kapcsolva, és előre mindig csak a következő bemondásé.
 
 ### Valódi menetrend
 
@@ -75,7 +77,7 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 1. A program beolvassa a menetrendet, és összeállítja a kiválasztott állomás napját. Adatbázis nincs.
 2. A szimuláció vágányt, késést és zavart ad hozzá. A véletlen megismételhető, ezért az időcsúszkát visszahúzva ugyanaz történik.
 3. Sablonokból elkészülnek a magyar és az angol mondatok. Nyelvi modell nem vesz részt benne.
-4. A felület kiírja, a hangmotor felolvassa őket.
+4. A felület kiírja, a hangmotor felolvassa őket. Ha az ElevenLabs nem elérhető, a böngésző hangja szól, ha az sincs, a felirat akkor is látszik.
 
 **Tudatos egyszerűsítések**
 
@@ -84,6 +86,7 @@ A letöltött adat a `data/gtfs/` mappába kerül, és ott is marad. A [felhaszn
 - Ha a menetrendben nincs vágány, azt is a szimuláció adja. A vágányok száma a `config/stations.json` fájlban állomásonként megadható, alapértelmezés szerint 6.
 - Minden állomás napja külön szimuláció: ugyanaz a vonat az egyik állomáson késhet, a másikon pontos lehet.
 - A 3–4 perces késés csak a táblán látszik, bemondás nem szól róla.
+- Ha az időcsúszkát elhúzod, a kihagyott bemondások utólag nem hangzanak el.
 - Hang csak normál sebességnél szól, gyorsításkor csak a felirat változik.
 
 ## Hálózat

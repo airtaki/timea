@@ -1,3 +1,4 @@
+import type { StationsResponse } from "@/lib/api";
 import { getFeed } from "@/lib/gtfs/load";
 import { searchStations } from "@/lib/gtfs/search";
 import { RequestError, respond } from "../respond";
@@ -12,6 +13,8 @@ export function GET(request: Request) {
       throw new RequestError(400, "Túl hosszú a keresett név.");
     }
     const { stations } = await getFeed();
-    return { stations: searchStations(stations.values(), query) };
+    return {
+      stations: searchStations(stations.values(), query),
+    } satisfies StationsResponse;
   });
 }

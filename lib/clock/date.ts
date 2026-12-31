@@ -19,6 +19,18 @@ export function addDays(date: IsoDate, days: number): IsoDate {
   return new Date(time).toISOString().slice(0, 10);
 }
 
+/** The time of day in Budapest at a given moment, in seconds. */
+export function budapestTime(moment: Date): number {
+  const [hour, minute, second] = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Budapest",
+    timeStyle: "medium",
+  })
+    .format(moment)
+    .split(":")
+    .map(Number);
+  return hour! * 3600 + minute! * 60 + second!;
+}
+
 /** The calendar date in Budapest at a given moment. */
 export function budapestDate(moment: Date): IsoDate {
   // The Swedish format is the ISO one.

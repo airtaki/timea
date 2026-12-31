@@ -1,0 +1,244 @@
+.board {
+  /* The four bands fit on a laptop screen; the rows share what is left. */
+  --rows: 10;
+  --row: clamp(1.9rem, (100dvh - 32.5rem) / var(--rows), 4.2rem);
+  flex: 1;
+  padding: 0.7rem var(--gap);
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.title h2 {
+  font-size: clamp(1.7rem, min(3.4vw, 5dvh), 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.title p {
+  color: var(--cream-dim);
+}
+
+.title .clock {
+  font-size: clamp(2.4rem, min(5vw, 7.5dvh), 4.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--lemon);
+}
+
+.clock span {
+  font-size: 0.45em;
+}
+
+.empty {
+  padding: 3rem 0;
+  font-size: 1.5rem;
+}
+
+.board table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.board th {
+  padding: 0.3rem 0.8rem 0.3rem 0;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cream-dim);
+}
+
+.board td {
+  height: var(--row);
+  padding: 0 0.8rem 0 0;
+  border-top: 1px solid var(--pine-line);
+  font-size: clamp(1rem, min(1.55vw, var(--row) * 0.5), 1.6rem);
+  line-height: 1.05;
+}
+
+.board small {
+  font-size: 0.65em;
+  font-weight: 500;
+}
+
+.time {
+  width: 7.5em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.time small {
+  display: block;
+  color: var(--coral);
+}
+
+.board .place {
+  font-size: clamp(1.25rem, min(2vw, var(--row) * 0.62), 2.1rem);
+  font-weight: 700;
+}
+
+.board tbody tr {
+  position: relative;
+}
+
+.place button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  text-decoration: inherit;
+}
+
+.place button:disabled {
+  opacity: 1;
+}
+
+.place button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.place button:focus-visible {
+  outline: none;
+}
+
+.place button:focus-visible::after {
+  outline: 3px solid var(--lemon);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .board tr:has(button:enabled:hover) {
+    background: var(--pine-raised);
+  }
+}
+
+.board tr:has(button:enabled:active) {
+  background: var(--pine-line);
+}
+
+.place small {
+  color: var(--cream-dim);
+}
+
+.train {
+  color: var(--cream-dim);
+}
+
+.status span {
+  display: block;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.board th:last-child,
+.board .platform {
+  width: 4em;
+  padding-right: 0;
+  text-align: right;
+}
+
+.platform b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.2em;
+  height: 1.5em;
+  padding: 0 0.4em;
+  border-radius: 0.25em;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1.05em;
+}
+
+.platform b[data-changed="true"] {
+  background: var(--coral);
+}
+
+tr[data-cancelled="true"] :is(.time, .place, .train) {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+@media (max-height: 860px), (max-width: 700px) {
+  .board {
+    --rows: 8;
+  }
+
+  .board tr:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* After the announcement, which would be out of sight below it. */
+  .board {
+    order: 1;
+  }
+
+  .board table,
+  .board tbody {
+    display: block;
+  }
+
+  /* Out of sight, but still read out. */
+  .board thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .board tr:nth-child(-n + 8) {
+    display: grid;
+    grid-template-columns: 4.4rem 1fr auto;
+    grid-template-areas:
+      "time place platform"
+      "time train platform"
+      "time status platform";
+    align-items: center;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--pine-line);
+  }
+
+  .board td,
+  .board .platform {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .time {
+    grid-area: time;
+    align-self: start;
+  }
+
+  .place {
+    grid-area: place;
+  }
+
+  .board .train {
+    grid-area: train;
+    font-size: 0.95rem;
+  }
+
+  .board .status {
+    grid-area: status;
+    font-size: 0.95rem;
+  }
+
+  .platform {
+    grid-area: platform;
+  }
+}

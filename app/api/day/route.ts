@@ -1,3 +1,4 @@
+import type { DayResponse } from "@/lib/api";
 import { isIsoDate } from "@/lib/clock/date";
 import { covers, defaultDate, stationDay } from "@/lib/day";
 import { getFeed } from "@/lib/gtfs/load";
@@ -26,10 +27,9 @@ export function GET(request: Request) {
     return {
       ...stationDay(feed, station, date),
       validity: { from: feed.validFrom, to: feed.validTo },
-      /** False: the timetable says nothing about this date. */
       covered: covers(feed, date),
       source: feed.source,
       voice: voiceSource(process.env),
-    };
+    } satisfies DayResponse;
   });
 }

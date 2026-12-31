@@ -32,6 +32,8 @@ components/             React components
 lib/day.ts              puts a station's day together: timetable, simulation, events
 lib/gtfs/               parsing, station index, daily train list
 lib/sim/                seeded random, platforms, delays, disruptions, their events, `boardAt`
+lib/api.ts              request and response types shared by the server and the page
+lib/player/             plays back a day: `player.ts` the logic, `browser-voice.ts` the sound
 lib/announce/           event types, timing, queue, display and speech text
 lib/announce/languages/ one file per language, with its numbers as words, and the registry
 lib/clock/              virtual clock, clock times, dates
@@ -63,10 +65,14 @@ config/stations.json    platform count per station, optional override
 - The feed is parsed on the first request and kept in memory. Restart the server after changing `data/`.
 - The same seed, station and date always give the same day.
 - The board shows only what is known at the current virtual time. Every announcement agrees with the board at its `announceAt`.
+- Clicking a train on the board repeats its valid announcement, or moves the clock to its next one. Never play an announcement ahead of its time: it would give away what is still to come.
 - Only `lib/sim` adds delays, cancellations and platforms, so real-time data can replace it later.
 - Displayed text uses digits, spoken text uses words.
 - Destinations take „felé”. Never inflect Hungarian town names.
 - A new language is one file in `lib/announce/languages/` and one registry entry in its `index.ts`. Events carry data, such as a train's type and name, never words.
+- `lib/player/player.ts` knows nothing of React or audio, so it is tested with fake timers and a fake voice.
+- Tests never call ElevenLabs.
+- The four bands fit on a laptop screen without scrolling. On phones the announcement comes before the board.
 - The app must start and work without a `.env`.
 
 ## Workflow

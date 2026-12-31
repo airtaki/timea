@@ -1,0 +1,118 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.5rem;
+  padding: 0.5rem var(--gap);
+  background: var(--pine-deep);
+}
+
+.brand h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.brand p {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--cream-dim);
+}
+
+.labels {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+}
+
+.labels strong {
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--lemon);
+  color: var(--ink);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.7rem;
+  margin-left: auto;
+}
+
+.date {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--cream-dim);
+}
+
+.date input {
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--pine-line);
+  border-radius: 0.4rem;
+  background: var(--pine);
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.sound {
+  height: 2.6rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--lemon);
+  border-radius: 0.4rem;
+  background: var(--lemon);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sound[data-on="true"] {
+  background: transparent;
+  color: var(--lemon);
+}
+
+@media (max-width: 700px) {
+  .header {
+    gap: 0.5rem;
+  }
+
+  .labels {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+  }
+
+  .controls {
+    width: 100%;
+    margin: 0;
+  }
+
+  .controls > * {
+    flex: 1 1 auto;
+  }
+
+  .controls > :first-child {
+    flex-basis: 100%;
+  }
+
+  .date {
+    flex-basis: 7rem;
+  }
+
+  .date input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+
+  .controls .sound {
+    flex-grow: 0;
+    padding: 0 0.6rem;
+  }
+}

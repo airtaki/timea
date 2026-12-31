@@ -3,7 +3,12 @@ import type { StationEvent, Train } from "./events";
 const at = (hour: number, minute: number) => (hour * 60 + minute) * 60;
 
 const mecsek: Train = { type: "intercity", name: "Mecsek" };
-const base = { train: mecsek, announceAt: at(17, 57), expiresAt: at(18, 2) };
+const base = {
+  trainId: "sample",
+  train: mecsek,
+  announceAt: at(17, 57),
+  expiresAt: at(18, 2),
+};
 
 /** The moment every sample is announced at: five minutes to departure. */
 export const sampleNow = at(17, 57);

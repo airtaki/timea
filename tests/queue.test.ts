@@ -1,6 +1,11 @@
 import { expect, test } from "vitest";
 import type { EventKind, StationEvent } from "../lib/announce/events";
-import { dueBetween, jumpTarget, takeNext } from "../lib/announce/queue";
+import {
+  dueBetween,
+  eventForTrain,
+  jumpTarget,
+  takeNext,
+} from "../lib/announce/queue";
 
 const event = (kind: EventKind, announceAt: number, expiresAt = 1000) =>
   ({ id: `${kind}@${announceAt}`, kind, announceAt, expiresAt }) as StationEvent;
@@ -64,4 +69,20 @@ test("the jump goes to 2 seconds before the next event", () => {
   expect(jumpTarget(events, 98)).toBe(298);
   expect(jumpTarget(events, 298)).toBeUndefined();
   expect(jumpTarget([event("delay", 1)], -5)).toBe(0);
+});
+
+test("one train: what is valid now, else the next, else the last", () => {
+  const of = (trainId: string, e: StationEvent) => ({ ...e, trainId });
+  const events = [
+    of("a", event("delay", 100, 200)),
+    of("b", event("arrival", 150, 160)),
+    of("a", event("departure", 300, 400)),
+  ];
+  const found = (now: number) => eventForTrain(events, "a", now)?.id;
+  expect(found(50)).toBe("delay@100");
+  expect(found(150)).toBe("delay@100");
+  expect(found(250)).toBe("departure@300");
+  expect(found(350)).toBe("departure@300");
+  expect(found(450)).toBe("departure@300");
+  expect(eventForTrain(events, "c", 50)).toBeUndefined();
 });

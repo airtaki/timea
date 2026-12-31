@@ -1,0 +1,203 @@
+.timeline {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.6rem var(--gap);
+  background: var(--pine-deep);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+
+.controls button,
+.controls label span {
+  display: inline-grid;
+  place-items: center;
+  height: 2.4rem;
+  padding: 0 1rem;
+  border: 1px solid var(--pine-line);
+  border-radius: 0.4rem;
+  background: var(--pine-raised);
+  font-weight: 600;
+}
+
+.controls button:hover:not(:disabled) {
+  border-color: var(--cream-dim);
+}
+
+.controls .play {
+  min-width: 7rem;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.controls fieldset {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0;
+  border: 0;
+}
+
+/* Out of sight, but still read out. */
+.controls legend,
+.controls input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.controls label span {
+  padding: 0 0.8rem;
+  cursor: pointer;
+}
+
+.controls input:checked + span {
+  background: var(--lemon);
+  border-color: var(--lemon);
+  color: var(--ink);
+}
+
+.controls input:focus-visible + span {
+  outline: 3px solid var(--lemon);
+  outline-offset: 2px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+}
+
+.legend i {
+  position: static;
+}
+
+.legend .event {
+  margin-left: 0.7rem;
+}
+
+/* The marks line up with the middle of the slider's thumb. */
+.strip {
+  --thumb: 28px;
+  position: relative;
+  height: 3.4rem;
+  margin: 0.4rem calc(var(--thumb) / -2) 0;
+}
+
+.marks {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2);
+  border-bottom: 1px solid var(--pine-line);
+}
+
+.hour {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  padding-left: 0.25rem;
+  border-left: 1px solid var(--pine-line);
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: var(--cream-dim);
+}
+
+.hour:last-of-type {
+  color: transparent;
+}
+
+.train,
+.event {
+  position: absolute;
+  display: block;
+  border-radius: 1px;
+}
+
+.train {
+  top: 1.15rem;
+  width: 3px;
+  height: 0.95rem;
+  margin-left: -1px;
+  background: var(--cream);
+}
+
+.event {
+  top: 2.45rem;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.strip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.strip input::-webkit-slider-runnable-track {
+  height: 3.4rem;
+}
+
+.strip input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 3.4rem;
+  background: linear-gradient(var(--lemon), var(--lemon)) center / 4px 100%
+    no-repeat;
+  cursor: grab;
+}
+
+.strip input::-moz-range-thumb {
+  width: var(--thumb);
+  height: 3.4rem;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--lemon), var(--lemon)) center / 4px 100%
+    no-repeat;
+  cursor: grab;
+}
+
+@media (max-width: 700px) {
+  .timeline {
+    order: 2;
+    padding-top: 0.5rem;
+  }
+
+  .legend {
+    display: none;
+  }
+
+  .controls button:last-of-type {
+    flex: 1 1 100%;
+    order: 1;
+  }
+
+  .hour:not(:nth-child(4n + 1)) {
+    color: transparent;
+    border-color: transparent;
+  }
+
+  .train {
+    width: 1px;
+  }
+
+  .event {
+    width: 4px;
+    height: 4px;
+  }
+}

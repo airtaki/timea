@@ -42,6 +42,7 @@ function cancellation(
   return {
     kind: "cancelled",
     id: `${train.id}:cancelled`,
+    trainId: train.id,
     train: train.train,
     ...direction(train),
     announceAt: cancelledAt,
@@ -65,6 +66,7 @@ function delays(train: SimulatedTrain): StationEvent[] {
     events.push({
       kind: "delay",
       id: `${train.id}:delay:${i + 1}`,
+      trainId: train.id,
       train: train.train,
       ...direction(train),
       announceAt: at,
@@ -93,6 +95,7 @@ function movements(train: SimulatedTrain): StationEvent[] {
     events.push({
       kind: "departure",
       id: `${id}:departure`,
+      trainId: train.id,
       train: train.train,
       destination,
       announceAt,
@@ -112,6 +115,7 @@ function movements(train: SimulatedTrain): StationEvent[] {
     const expiresAt = arrival + delay;
     const announceAt = Math.max(0, expiresAt - ARRIVAL_LEAD);
     const common = {
+      trainId: train.id,
       train: train.train,
       announceAt,
       expiresAt,
@@ -129,6 +133,7 @@ function movements(train: SimulatedTrain): StationEvent[] {
       events.push({
         kind: "platformChange",
         id: `${id}:platformChange:${i + 1}`,
+        trainId: train.id,
         train: train.train,
         destination,
         announceAt: platformChange.at + after,

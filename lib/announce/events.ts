@@ -7,6 +7,8 @@ export type Train =
 
 interface EventBase {
   id: string;
+  /** Which row of the board it is about. */
+  trainId: string;
   train: Train;
   /** Seconds from the start of the service day, like every time here. */
   announceAt: number;
